@@ -1,0 +1,41 @@
+/* Custom styles for the Maths Club Registration and Login Forms */
+
+/* Base font and background color */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6; /* Light gray background */
+}
+
+/* Custom styles for the select arrow in registration form */
+select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 2.5rem; /* Make space for the icon */
+    /* Base64 SVG for the dropdown arrow */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3e%3cpath d='M7 7l3-3 3 3m0 6l-3 3-3-3' stroke='%234B5563' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg>%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.5em 1.5em;
+}
+
+/* The main container to hold the card */
+#form-container {
+    min-height: 500px; 
+}
+
+/* The accent background element to create the curved effect */
+.accent-bg {
+    background-color: #3b82f6; /* A nice blue color */
+    border-top-right-radius: 1.5rem; /* Large top right radius */
+    border-bottom-right-radius: 1.5rem; /* Large bottom right radius */
+}
+
+/* Responsive layout: Adjust accent background for desktop view */
+@media (min-width: 768px) {
+    .accent-bg {
+        /* On desktop, the blue background should cover the right half */
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

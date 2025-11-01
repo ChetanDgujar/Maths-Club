@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths Club Login</title>
+    <!-- Load Tailwind CSS framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to the external custom CSS file -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Card Container -->
+    <div id="form-container" class="bg-white w-full max-w-4xl shadow-2xl rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-5">
+
+        <!-- Left Side: Login Form Area (3/5 width on desktop) -->
+        <div class="md:col-span-3 p-6 sm:p-8">
+            <h1 class="text-3xl font-bold text-gray-800 border-b pb-2 mb-4">Maths Club Login</h1>
+            <p class="text-gray-500 text-sm mb-6">Welcome! Please enter your credentials to access the club portal.</p>
+
+            <form id="login-form" class="space-y-6">
+                <!-- EMAIL Input -->
+                <div>
+                    <label for="login_email" class="block text-sm font-medium text-gray-700">Email</label>
+                    <input type="email" id="login_email" name="login_email" required
+                           class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+
+                <!-- Password Input -->
+                <div>
+                    <label for="login_password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" id="login_password" name="login_password" required
+                           class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit"
+                        class="w-full py-3 px-4 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg shadow-lg transition duration-200 transform hover:scale-[1.005] focus:outline-none focus:ring-4 focus:ring-green-500 focus:ring-opacity-50">
+                    Log In
+                </button>
+
+                <!-- Switch to Registration -->
+                <p class="text-center text-sm text-gray-600">
+                    Not registered yet? 
+                    <!-- Link to the registration page -->
+                    <a href="registration.html" class="text-indigo-600 hover:text-indigo-800 font-semibold transition duration-150">
+                        Sign up here
+                    </a>
+                </p>
+            </form>
+        </div>
+
+        <!-- Right Side: Accent/Welcome Message (2/5 width on desktop - STATIC) -->
+        <div class="md:col-span-2 accent-bg p-8 flex flex-col justify-center items-center text-center text-white">
+            <h2 class="text-3xl font-extrabold mb-4 text-yellow-300">Welcome to the Club!</h2>
+            <!-- Highlighted Quote -->
+            <p class="text-white mb-6 p-4 rounded-lg bg-indigo-700/50 shadow-md">
+                "Mathematics is not about numbers, equations, computations, or algorithms: it is about understanding."
+            </p>
+        </div>
+    </div>
+
+    <!-- Success Message Modal -->
+    <div id="success-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-75 z-50 flex items-center justify-center p-4" onclick="closeModal()">
+        <div class="bg-white rounded-xl shadow-2xl p-6 max-w-sm w-full text-center transform scale-100 transition-transform duration-300 ease-out" onclick="event.stopPropagation()">
+            <div class="text-green-500 mb-4">
+                <!-- Icon for success -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+            </div>
+            <h3 id="modal-title" class="text-xl font-bold text-gray-800 mb-2"></h3>
+            <p id="modal-message" class="text-gray-500 mb-4"></p>
+            <button type="button" onclick="closeModal()"
+                    class="py-2 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition duration-150">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <script type="module">
+        // --- Firebase Initialization (Required Boilerplate) ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db, auth;
+
+        if (firebaseConfig) {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                setLogLevel('debug'); 
+
+                onAuthStateChanged(auth, (user) => {
+                    if (!user) {
+                        const signIn = initialAuthToken
+                            ? signInWithCustomToken(auth, initialAuthToken)
+                            : signInAnonymously(auth);
+
+                        signIn.then(() => {
+                            console.log("Firebase Auth: User signed in successfully.");
+                        }).catch((error) => {
+                            console.error("Firebase Auth Error:", error);
+                        });
+                    } else {
+                        console.log("Firebase Auth: User already authenticated. UID:", user.uid);
+                    }
+                });
+
+            } catch (e) {
+                console.error("Firebase Initialization Failed:", e);
+            }
+        }
+        // --- End Firebase Initialization ---
+
+
+        const loginForm = document.getElementById('login-form');
+        const successModal = document.getElementById('success-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        
+
+        const showModal = (title, message) => {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            successModal.classList.remove('hidden');
+        };
+
+        window.closeModal = () => {
+            successModal.classList.add('hidden');
+        };
+        
+        // Handle Login Form Submission
+        const handleLoginSubmit = (event) => {
+            event.preventDefault();
+
+            const formData = new FormData(loginForm);
+            const data = Object.fromEntries(formData.entries());
+            
+            console.log("Login Attempt Data:", data);
+
+            // In a real application, Firebase signInWithEmailAndPassword would occur here.
+            
+            // Show success message
+            showModal("Login Successful!", "You have been logged into the Maths Club portal.");
+            loginForm.reset();
+        };
+
+        loginForm.addEventListener('submit', handleLoginSubmit);
+    </script>
+</body>
+</html>

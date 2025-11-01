@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths Club Registration</title>
+    <!-- Load Tailwind CSS framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to the external custom CSS file -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Card Container -->
+    <div id="form-container" class="bg-white w-full max-w-4xl shadow-2xl rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-5">
+
+        <!-- Left Side: Registration Form Area (3/5 width on desktop) -->
+        <div class="md:col-span-3 p-6 sm:p-8">
+            <h1 class="text-3xl font-bold text-gray-800 border-b pb-2 mb-4">Maths Club Registration</h1>
+            <p class="text-gray-500 text-sm mb-6">Please fill in your academic and personal details below to join the club.</p>
+
+            <form id="registration-form" class="space-y-4">
+                
+                <!-- 1. PERSONAL DETAILS: Name and Phone -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Name -->
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="name" name="name" required
+                               class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <!-- Phone No. -->
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700">Phone No.</label>
+                        <input type="tel" id="phone" name="phone" required
+                               class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <!-- 2. AUTHENTICATION DETAILS: Email and Password -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Email -->
+                    <div>
+                        <label for="reg_email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="reg_email" name="reg_email" required
+                               class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    
+                    <!-- Password -->
+                    <div>
+                        <label for="reg_password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input type="password" id="reg_password" name="reg_password" required
+                               class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                </div>
+                
+                <!-- 3. ACADEMIC DETAILS & OTHER INFO -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Enrollment Number -->
+                    <div>
+                        <label for="enrollment_number" class="block text-sm font-medium text-gray-700">Enrollment Number</label>
+                        <input type="text" id="enrollment_number" name="enrollment_number" required
+                               class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <!-- Scholar Number -->
+                    <div>
+                        <label for="scholar_number" class="block text-sm font-medium text-gray-700">Scholar Number </label>
+                        <input type="text" id="scholar_number" name="scholar_number"
+                               class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <!-- Gender -->
+                    <div>
+                        <label for="gender" class="block text-sm font-medium text-gray-700">Gender</label>
+                        <select id="gender" name="gender" required
+                                class="w-full p-2 border border-gray-300 rounded-lg bg-white focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Program -->
+                    <div>
+                        <label for="program" class="block text-sm font-medium text-gray-700">Program</label>
+                        <select id="program" name="program" required
+                                class="w-full p-2 border border-gray-300 rounded-lg bg-white focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="" disabled selected>Select Program</option>
+                            <option value="B.Tech">B.Tech</option>
+                            <option value="BCA">BCA</option>
+                            <option value="M.Tech">M.Tech</option>
+                             <option value="MCA">MCA</option>
+                        </select>
+                    </div>
+
+                    <!-- Year -->
+                    <div>
+                        <label for="year" class="block text-sm font-medium text-gray-700">Academic Year</label>
+                        <select id="year" name="year" required
+                                class="w-full p-2 border border-gray-300 rounded-lg bg-white focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="" disabled selected>Select Year</option>
+                            <option value="1st">1st Year</option>
+                            <option value="2nd">2nd Year</option>
+                            <option value="3rd">3rd Year</option>
+                            <option value="4th">4th Year</option>
+                        </select>
+                    </div>
+
+                    <!-- Batch -->
+                    <div>
+                        <label for="batch" class="block text-sm font-medium text-gray-700">Batch (Year of Entry)</label>
+                        <select id="batch" name="batch" required
+                                class="w-full p-2 border border-gray-300 rounded-lg bg-white focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="2025" selected>2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Address (Full Width) -->
+                <div>
+                    <label for="address" class="block text-sm font-medium text-gray-700">Address</label>
+                    <textarea id="address" name="address" rows="2" required
+                              class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                </div>
+
+                <button type="submit"
+                        class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-lg transition duration-200 transform hover:scale-[1.005] focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
+                    Submit Registration
+                </button>
+                
+                <!-- Switch to Login -->
+                <p class="text-center text-sm text-gray-600">
+                    Already registered? 
+                    <!-- Link to the renamed login page -->
+                    <a href="form.html" class="text-indigo-600 hover:text-indigo-800 font-semibold transition duration-150">
+                        Log in here
+                    </a>
+                </p>
+            </form>
+        </div>
+
+        <!-- Right Side: Accent/Welcome Message (2/5 width on desktop - STATIC) -->
+        <div class="md:col-span-2 accent-bg p-8 flex flex-col justify-center items-center text-center text-white">
+            <h2 class="text-3xl font-extrabold mb-4 text-yellow-300">Welcome to the Club!</h2>
+            <!-- Highlighted Quote -->
+            <p class="text-white mb-6 p-4 rounded-lg bg-indigo-700/50 shadow-md">
+                "Mathematics is not about numbers, equations, computations, or algorithms: it is about understanding."
+            </p>
+        </div>
+    </div>
+
+    <!-- Success Message Modal -->
+    <div id="success-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-75 z-50 flex items-center justify-center p-4" onclick="closeModal()">
+        <div class="bg-white rounded-xl shadow-2xl p-6 max-w-sm w-full text-center transform scale-100 transition-transform duration-300 ease-out" onclick="event.stopPropagation()">
+            <div class="text-green-500 mb-4">
+                <!-- Icon for success -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+            </div>
+            <h3 id="modal-title" class="text-xl font-bold text-gray-800 mb-2"></h3>
+            <p id="modal-message" class="text-gray-500 mb-4"></p>
+            <button type="button" onclick="closeModal()"
+                    class="py-2 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition duration-150">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <script type="module">
+        // --- Firebase Initialization (Required Boilerplate) ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db, auth;
+
+        if (firebaseConfig) {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                setLogLevel('debug'); 
+
+                onAuthStateChanged(auth, (user) => {
+                    if (!user) {
+                        const signIn = initialAuthToken
+                            ? signInWithCustomToken(auth, initialAuthToken)
+                            : signInAnonymously(auth);
+
+                        signIn.then(() => {
+                            console.log("Firebase Auth: User signed in successfully.");
+                        }).catch((error) => {
+                            console.error("Firebase Auth Error:", error);
+                        });
+                    } else {
+                        console.log("Firebase Auth: User already authenticated. UID:", user.uid);
+                    }
+                });
+
+            } catch (e) {
+                console.error("Firebase Initialization Failed:", e);
+            }
+        }
+        // --- End Firebase Initialization ---
+
+
+        const registrationForm = document.getElementById('registration-form');
+        const successModal = document.getElementById('success-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        
+
+        const showModal = (title, message) => {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            successModal.classList.remove('hidden');
+        };
+
+        window.closeModal = () => {
+            successModal.classList.add('hidden');
+        };
+
+        // Handle Registration Form Submission
+        const handleRegistrationSubmit = (event) => {
+            event.preventDefault();
+
+            const formData = new FormData(registrationForm);
+            const data = Object.fromEntries(formData.entries());
+
+            console.log("Registration Data Collected:", data);
+            
+            // Show success message and redirect to login
+            showModal("Registration Successful!", "Your account is created! Click OK to go to the login page.");
+            registrationForm.reset();
+            
+            // On modal close, redirect the user to the login page
+            document.querySelector('#success-modal button').onclick = () => {
+                closeModal();
+                window.location.href = 'form.html'; // Redirect to the login page
+            };
+        };
+
+
+        registrationForm.addEventListener('submit', handleRegistrationSubmit);
+    </script>
+</body>
+</html>
